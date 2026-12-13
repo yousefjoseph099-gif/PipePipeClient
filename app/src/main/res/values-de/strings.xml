@@ -537,8 +537,6 @@
 <string name="feed_load_error_account_info">Feed konnte für \'%s\' nicht geladen werden.</string>
 <string name="feed_load_error_terminated_new">Das Konto des Autors wurde beendet.\nPipePipe kann diesen Feed in Zukunft nicht mehr laden.\nMöchten Sie dieses Kanal abonnieren?</string>
 <string name="feed_load_error_fast_unknown">Der schnelle Feed-Modus bietet keine weiteren Informationen dazu.</string>
-<string name="feed_use_dedicated_fetch_method_title">Dedizierten Feed abrufen, wenn verfügbar</string>
-<string name="feed_use_dedicated_fetch_method_summary">In einigen Diensten verfügbar, in der Regel viel schneller, kann jedoch eine begrenzte Anzahl von Elementen und oft unvollständige Informationen liefern (z.B. keine Dauer, Typ der Elemente, kein Live-Status)</string>
 <string name="feed_use_dedicated_fetch_method_enable_button">Schnellen Modus aktivieren</string>
 <string name="feed_use_dedicated_fetch_method_disable_button">Schnellen Modus deaktivieren</string>
 <string name="feed_use_dedicated_fetch_method_help_text_new">Denken Sie, dass das Laden des Feeds zu langsam ist\? Wenn ja, versuchen Sie, das schnelle Laden zu aktivieren (Sie können es in den Einstellungen oder durch Drücken des unten stehenden Knopfes ändern).
@@ -1251,4 +1249,10 @@
 <string name="plugin_revoked_reason">Von den Repository-Maintainern zurückgezogen: %1$s. Deinstallieren.</string>
 <string name="youtube_drc_title">Stabile Lautstärke (DRC)</string>
 <string name="youtube_drc_summary">Verringert Unterschiede zwischen leisen und lauten Tönen. Nur für einige YouTube-Videos verfügbar.</string>
+<string name="feed_use_dedicated_fetch_method_title">RSS-Feed für YouTube aktivieren</string>
+<string name="feed_use_dedicated_fetch_method_summary">Ruft aktuelle Videos, Livestreams und Shorts eines Kanals über dessen RSS-Feed ab. Schneller als die Standardmethode.</string>
+<string name="plugin_token_title">Zugriffstoken</string>
+<string name="plugin_token_summary">Geben Sie das vom Dienst bereitgestellte Zugriffstoken ein.</string>
+<string name="feed_check_livestreams_title">Beim Aktualisieren des Feeds auf Livestreams prüfen</string>
+<string name="feed_check_livestreams_summary">Lädt zusätzlich den Live-Tab für Dienste, die kein RSS verwenden. Warnung: Dies verdoppelt die Ladezeit und erhöht das Risiko, vom Dienst blockiert zu werden.</string>
 </resources>

@@ -484,8 +484,6 @@ Voulez-vous continuer?</string>
 <string name="feed_load_error_account_info">Impossible de charger le flux pour \'%s\'.</string>
 <string name="feed_load_error_terminated_new">Le compte de l\'auteur a été résilié.\nPipePipe ne pourra pas charger ce flux à l\'avenir.\nVoulez-vous vous désabonner de cette chaîne?</string>
 <string name="feed_load_error_fast_unknown">Le mode flux rapide ne fournit pas plus d\'informations à ce sujet.</string>
-<string name="feed_use_dedicated_fetch_method_title">Récupérer à partir du flux dédié lorsque disponible</string>
-<string name="feed_use_dedicated_fetch_method_summary">Disponible sur certains services, c\'est généralement plus rapide mais peut renvoyer un nombre limité d\'éléments et parfois des informations incomplètes (par exemple, pas de durée, type d\'élément, pas de statut en direct)</string>
 <string name="feed_use_dedicated_fetch_method_enable_button">Activer le mode rapide</string>
 <string name="feed_use_dedicated_fetch_method_disable_button">Désactiver le mode rapide</string>
 <string name="feed_use_dedicated_fetch_method_help_text_new">Vous trouvez que le chargement du flux est trop lent\? Si oui, essayez d\'activer le chargement rapide (vous pouvez le changer dans les paramètres ou en appuyant sur le bouton ci-dessous).
@@ -1268,4 +1266,10 @@ Voulez-vous continuer?</string>
 <string name="plugin_revoked_reason">Retiré par les mainteneurs du dépôt : %1$s. Désinstallez-le.</string>
 <string name="youtube_drc_title">Volume stable (DRC)</string>
 <string name="youtube_drc_summary">Réduire les différences entre les sons faibles et forts. Disponible uniquement pour certaines vidéos YouTube.</string>
+<string name="feed_use_dedicated_fetch_method_title">Activer le flux RSS pour YouTube</string>
+<string name="feed_use_dedicated_fetch_method_summary">Récupère les vidéos récentes, les diffusions en direct et les Shorts d\'une chaîne via son flux RSS. Plus rapide que la méthode par défaut.</string>
+<string name="plugin_token_title">Jeton d\'accès</string>
+<string name="plugin_token_summary">Saisissez le jeton d\'accès fourni par le service.</string>
+<string name="feed_check_livestreams_title">Rechercher les diffusions en direct lors de la mise à jour du flux</string>
+<string name="feed_check_livestreams_summary">Charge également l\'onglet Live pour les services qui n\'utilisent pas RSS. Attention : cela double le temps de chargement et augmente le risque d\'être bloqué par le service.</string>
 </resources>
