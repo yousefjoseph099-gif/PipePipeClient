@@ -74,6 +74,7 @@ import org.schabi.newpipe.local.feed.service.FeedLoadService
 import org.schabi.newpipe.player.playqueue.PlayQueue
 import org.schabi.newpipe.player.playqueue.SinglePlayQueue
 import org.schabi.newpipe.util.DeviceUtils
+import org.schabi.newpipe.util.ToolbarFilterHelper
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.NavigationHelper
 import org.schabi.newpipe.info_list.dialog.StreamActionContext
@@ -199,7 +200,7 @@ class FeedFragment : BaseStateFragment<FeedState>(), BackPressable {
 
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (activity?.supportActionBar?.customView != null) {
+                if (ToolbarFilterHelper.ownsFilter(activity, this@FeedFragment)) {
                     destroyCustomViewInActionBar()
                 } else {
                     // Let the system handle the back press if search isn't active
@@ -447,7 +448,7 @@ class FeedFragment : BaseStateFragment<FeedState>(), BackPressable {
     }
 
     override fun onBackPressed(): Boolean {
-        if (editText != null && activity?.supportActionBar?.customView != null) {
+        if (ToolbarFilterHelper.ownsFilter(activity, this)) {
             destroyCustomViewInActionBar()
             return true
         }
@@ -473,7 +474,7 @@ class FeedFragment : BaseStateFragment<FeedState>(), BackPressable {
 
     override fun onDestroyView() {
 
-        if (activity.supportActionBar?.customView != null) {
+        if (ToolbarFilterHelper.ownsFilter(activity, this)) {
             destroyCustomViewInActionBar()
         }
         // Ensure that all animations are canceled
@@ -529,6 +530,8 @@ class FeedFragment : BaseStateFragment<FeedState>(), BackPressable {
         val actionBar = activity.supportActionBar ?: return
         val customView = layoutInflater.inflate(R.layout.feed_search_toolbar, null, false)
 
+        customView.tag = this
+
         // Hide the title and let the search bar take the full width
         actionBar.setDisplayShowTitleEnabled(false)
         actionBar.setCustomView(
@@ -541,10 +544,7 @@ class FeedFragment : BaseStateFragment<FeedState>(), BackPressable {
         actionBar.setDisplayShowCustomEnabled(true)
 
         editText = activity.findViewById(R.id.toolbar_search_edit_text_feed)
-        editText?.requestFocus()
-
-        val imm = activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.showSoftInput(editText, InputMethodManager.SHOW_IMPLICIT)
+        editText?.let { ToolbarFilterHelper.showKeyboard(activity, it) }
 
         // Hide the search menu item
         try {

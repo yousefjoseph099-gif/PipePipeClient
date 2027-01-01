@@ -269,14 +269,9 @@ abstract class BasePlayerGestureListener(
             }
             return handleMultiDrag(event)
         }
-        if (event.action == MotionEvent.ACTION_UP) {
-            if (DEBUG) {
-                Log.d(
-                    TAG,
-                    "onTouch() ACTION_UP > v = [$v], e1.getRaw =" +
-                        " [${event.rawX}, ${event.rawY}]"
-                )
-            }
+        if (event.actionMasked == MotionEvent.ACTION_UP ||
+            event.actionMasked == MotionEvent.ACTION_CANCEL
+        ) {
             if (isMovingInPopup) {
                 isMovingInPopup = false
                 onScrollEnd(PlayerService.PlayerType.POPUP, event)
@@ -414,7 +409,7 @@ abstract class BasePlayerGestureListener(
             player.updateScreenSize()
             player.checkPopupPositionBounds()
             player.changePopupSize(player.screenWidth.toInt())
-        } else {
+        } else if (gestureController.longPressSpeedingFactor != 1f) {
             gestureController.longPressSpeedingEnabled = true
             speedBeforeLongPress = player.playbackSpeed
             player.playbackSpeed = speedBeforeLongPress * gestureController.longPressSpeedingFactor
@@ -527,7 +522,7 @@ abstract class BasePlayerGestureListener(
         }
 
         if (!isMovingInPopup) {
-            player.closeOverlayButton.animate(true, 200)
+            player.showCloseOverlay()
         }
 
         isMovingInPopup = true

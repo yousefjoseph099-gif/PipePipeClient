@@ -183,7 +183,7 @@ class PlayerClickController(private val player: Player) :
         if (Player.DEBUG) {
             Log.d(Player.TAG, "onMuteUnmuteButtonClicked() called")
         }
-        player.simpleExoPlayer.setVolume(if (player.isMuted()) 1f else 0f)
+        player.audioReactor.setPlaybackVolume(if (player.isMuted()) player.castLevels.unmutedVolume else 0f)
         player.notifyPlaybackUpdateToListeners()
         setMuteButton(player.binding.switchMute, player.isMuted())
     }

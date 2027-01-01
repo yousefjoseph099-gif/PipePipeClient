@@ -35,7 +35,6 @@ import org.reactivestreams.Subscription;
 import org.schabi.newpipe.NewPipeDatabase;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.database.LocalItem;
-import org.schabi.newpipe.util.KeyboardUtil;
 import org.schabi.newpipe.util.PicassoHelper;
 import org.schabi.newpipe.database.history.model.StreamHistoryEntry;
 import org.schabi.newpipe.database.playlist.PlaylistStreamEntry;
@@ -444,7 +443,7 @@ public class LocalPlaylistFragment extends BaseLocalListFragment<List<PlaylistSt
     public void onDestroyView() {
         super.onDestroyView();
 
-        if(Objects.requireNonNull(activity.getSupportActionBar()).getCustomView() != null){
+        if (ToolbarFilterHelper.ownsFilter(activity, this)) {
             destroyCustomViewInActionBar();
         }
         if (itemListAdapter != null) {
@@ -572,14 +571,14 @@ public class LocalPlaylistFragment extends BaseLocalListFragment<List<PlaylistSt
             ActionBar actionBar = activity.getSupportActionBar();
             View customView = getLayoutInflater().inflate(R.layout.local_playlist_search_toolbar, null, false);
             assert actionBar != null;
+            customView.setTag(this);
             actionBar.setDisplayShowTitleEnabled(false);
             actionBar.setCustomView(customView, new ActionBar.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
             actionBar.setDisplayShowCustomEnabled(true);
             editText = activity.findViewById(R.id.toolbar_search_edit_text_local);
-            final EditText searchEditText = editText;
-            searchEditText.post(() -> KeyboardUtil.showKeyboard(activity, searchEditText));
+            ToolbarFilterHelper.showKeyboard(activity, editText);
             try {
                 activity.findViewById(R.id.action_search_local).setVisibility(View.GONE);
             } catch (Exception e) {
@@ -1418,7 +1417,7 @@ public class LocalPlaylistFragment extends BaseLocalListFragment<List<PlaylistSt
         if (exitSelectionOnBack()) {
             return true;
         }
-        if(Objects.requireNonNull(activity.getSupportActionBar()).getCustomView() != null){
+        if (ToolbarFilterHelper.ownsFilter(activity, this)) {
             destroyCustomViewInActionBar();
             return true;
         }
@@ -1456,7 +1455,8 @@ public class LocalPlaylistFragment extends BaseLocalListFragment<List<PlaylistSt
         final Context context = requireContext();
 
         disposables.add(playlistManager.getPlaylistStreams(playlistId)
-                .flatMapSingle(playlist -> Single.just(playlist.stream()
+                .firstOrError()
+                .map(playlist -> playlist.stream()
                         .map(PlaylistStreamEntry::getStreamEntity)
                         .map(streamEntity -> {
                             if (shouldSharePlaylistDetails) {
@@ -1466,7 +1466,7 @@ public class LocalPlaylistFragment extends BaseLocalListFragment<List<PlaylistSt
                                 return streamEntity.getUrl();
                             }
                         })
-                        .collect(Collectors.joining("\n"))))
+                        .collect(Collectors.joining("\n")))
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(urlsText -> ShareUtils.shareText(
                                 context, name, shouldSharePlaylistDetails

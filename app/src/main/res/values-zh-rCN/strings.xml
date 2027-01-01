@@ -1329,4 +1329,9 @@
 <string name="subscription_sort_title">订阅排序</string>
 <string name="subscription_sort_subscribers_desc">订阅人数（降序）</string>
 <string name="subscription_sort_subscribers_asc">订阅人数（升序）</string>
+<string name="subscription_sort_added_desc">最近添加</string>
+<string name="subscription_sort_added_asc">最早添加</string>
+<string name="search_custom_date">自定义范围</string>
+<string name="cast_player_volume">播放器音量</string>
+<string name="cast_video_brightness">视频亮度</string>
 </resources>

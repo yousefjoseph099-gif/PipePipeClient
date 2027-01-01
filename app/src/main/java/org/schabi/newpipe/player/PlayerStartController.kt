@@ -169,7 +169,6 @@ class PlayerStartController(private val player: Player) {
         } else if (player.popupPlayerSelected()) {
             player.binding.root.visibility = View.VISIBLE
             player.initPopup()
-            player.initPopupCloseOverlay()
             player.binding.playPauseButton.requestFocus()
         } else {
             player.binding.root.visibility = View.VISIBLE
@@ -208,12 +207,8 @@ class PlayerStartController(private val player: Player) {
 
         player.queueController.initAdapters()
 
-        player.simpleExoPlayer.setVolume(if (muted) 0f else 1f)
-        val playQueue = player.playQueue
-        if (playQueue != null) {
-            player.simpleExoPlayer.setShuffleModeEnabled(playQueue.isShuffled)
-            player.setupMediaSession()
-        }
+        player.simpleExoPlayer.volume = if (muted) 0f else player.castLevels.unmutedVolume
+        player.simpleExoPlayer.setShuffleModeEnabled(queue.isShuffled)
 
         player.setRepeatMode(repeatMode)
         // #6825 - Ensure that the shuffle-button is in the correct state on the UI

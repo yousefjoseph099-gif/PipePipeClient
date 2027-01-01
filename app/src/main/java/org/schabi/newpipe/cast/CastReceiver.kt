@@ -193,13 +193,13 @@ class CastReceiver private constructor(private val context: Context) :
             )
         }
 
-        // Plugin service ids are assigned per install, so look the plugin up by its stable id.
+        // A loaded extension can have an assigned id without providing a playback service.
         val serviceId = if (pluginId.isNotEmpty()) {
             PluginManager.getServiceIdByPluginId(pluginId)
         } else {
-            json.optInt("service").takeIf { id -> ServiceList.getById(id) != null }
+            json.optInt("service")
         }
-        if (url.isEmpty() || serviceId == null) {
+        if (url.isEmpty() || serviceId == null || ServiceList.getById(serviceId) == null) {
             reply(
                 false,
                 if (pluginId.isNotEmpty()) CastProtocol.REASON_NO_PLUGIN else CastProtocol.REASON_NO_SERVICE
@@ -229,6 +229,8 @@ class CastReceiver private constructor(private val context: Context) :
             "prev" -> player.playPrevious()
             "seek" -> player.seekTo(value.toLong())
             "speed" -> player.setPlaybackSpeed(value.toFloat())
+            "volume" -> player.castLevels.setVolumePercent(value.toInt())
+            "brightness" -> player.castLevels.brightness = value.toInt()
             "repeat" -> player.repeatMode = RepeatMode.values()[value.toInt().coerceIn(0, 2)]
             "danmaku" -> player.bulletCommentsController.let {
                 if (it.isSwitchAvailable && it.isSwitchOn != (value != 0.0)) it.toggleVisibility()
@@ -248,6 +250,8 @@ class CastReceiver private constructor(private val context: Context) :
                 put("dur", player.duration)
                 put("speed", player.playbackSpeed.toDouble())
                 put("repeat", player.repeatMode.ordinal)
+                put("volume", player.castLevels.volume)
+                put("brightness", player.castLevels.brightness)
                 val danmaku = player.bulletCommentsController
                 put("danmaku", if (!danmaku.isSwitchAvailable) -1 else if (danmaku.isSwitchOn) 1 else 0)
                 put("idx", player.playQueue?.index ?: 0)

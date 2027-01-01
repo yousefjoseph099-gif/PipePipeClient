@@ -40,7 +40,6 @@ import com.google.android.exoplayer2.ui.AspectRatioFrameLayout;
 import com.google.android.exoplayer2.upstream.DefaultBandwidthMeter;
 import com.google.android.exoplayer2.util.Util;
 import com.google.android.exoplayer2.video.VideoSize;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import org.schabi.newpipe.DownloaderImpl;
 import org.schabi.newpipe.MainActivity;
@@ -122,6 +121,7 @@ public final class Player {
     ExoPlayer simpleExoPlayer;
     private ExoPlayerEventAdapter exoPlayerEventAdapter;
     private AudioReactor audioReactor;
+    @NonNull private final CastPlaybackLevels castLevels = new CastPlaybackLevels(this);
     @Nullable private MediaSessionManager mediaSessionManager;
     private PlayerMediaSession playerMediaSession;
 
@@ -373,7 +373,7 @@ public final class Player {
         return new DefaultTrackSelector(context, PlayerHelper.getQualitySelector());
     }
 
-    void setupMediaSession() {
+    private void setupMediaSession() {
         playerMediaSession = new PlayerMediaSession(this, simpleExoPlayer);
         mediaSessionManager = new MediaSessionManager(context, simpleExoPlayer,
                 playerMediaSession, service.getMediaSession(),
@@ -601,9 +601,12 @@ public final class Player {
         popupWindowController.initPopup();
     }
 
-    @SuppressLint("RtlHardcoded")
-    void initPopupCloseOverlay() {
-        popupWindowController.initPopupCloseOverlay();
+    public void showCloseOverlay() {
+        popupWindowController.showCloseOverlay();
+    }
+
+    public void hideCloseOverlay() {
+        popupWindowController.hideCloseOverlay();
     }
     //endregion
 
@@ -922,6 +925,11 @@ public final class Player {
 
     public void onMuteUnmuteButtonClicked() {
         clickController.onMuteUnmuteButtonClicked();
+    }
+
+    @NonNull
+    public CastPlaybackLevels getCastLevels() {
+        return castLevels;
     }
 
     boolean isMuted() {
@@ -1549,10 +1557,6 @@ public final class Player {
         return binding.closingOverlay;
     }
 
-    public FloatingActionButton getCloseOverlayButton() {
-        return popupWindowController.getCloseOverlayButton();
-    }
-
     public View getLoadingPanel() {
         return binding.loadingPanel;
     }
@@ -1674,6 +1678,9 @@ public final class Player {
     }
 
     void setPlayerType(final PlayerType type) {
+        if (playerType == PlayerType.POPUP && type != PlayerType.POPUP) {
+            popupWindowController.removeCloseOverlay();
+        }
         playerType = type;
     }
 

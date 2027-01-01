@@ -40,7 +40,7 @@ import org.schabi.newpipe.local.BaseLocalListFragment;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
 import org.schabi.newpipe.player.playqueue.SinglePlayQueue;
 import org.schabi.newpipe.settings.HistorySettingsFragment;
-import org.schabi.newpipe.util.KeyboardUtil;
+import org.schabi.newpipe.util.ToolbarFilterHelper;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.OnClickGesture;
 import org.schabi.newpipe.info_list.dialog.StreamAction;
@@ -219,14 +219,14 @@ public class StatisticsPlaylistFragment
             ActionBar actionBar = activity.getSupportActionBar();
             View customView = getLayoutInflater().inflate(R.layout.local_playlist_search_toolbar, null, false);
             assert actionBar != null;
+            customView.setTag(this);
             actionBar.setDisplayShowTitleEnabled(false);
             actionBar.setCustomView(customView, new ActionBar.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
             actionBar.setDisplayShowCustomEnabled(true);
             editText = activity.findViewById(R.id.toolbar_search_edit_text_local);
-            final EditText searchEditText = editText;
-            searchEditText.post(() -> KeyboardUtil.showKeyboard(activity, searchEditText));
+            ToolbarFilterHelper.showKeyboard(activity, editText);
             item.setVisible(false);
             searchClear = customView.findViewById(R.id.toolbar_search_clear_local);
             searchClear.setOnClickListener(v -> {
@@ -291,7 +291,7 @@ public class StatisticsPlaylistFragment
     public void onDestroyView() {
         super.onDestroyView();
 
-        if(Objects.requireNonNull(activity.getSupportActionBar()).getCustomView() != null){
+        if (ToolbarFilterHelper.ownsFilter(activity, this)) {
             destroyCustomViewInActionBar();
         }
 
@@ -549,7 +549,7 @@ public class StatisticsPlaylistFragment
         if (exitSelectionOnBack()) {
             return true;
         }
-        if(Objects.requireNonNull(activity.getSupportActionBar()).getCustomView() != null){
+        if (ToolbarFilterHelper.ownsFilter(activity, this)) {
             destroyCustomViewInActionBar();
             return true;
         }
